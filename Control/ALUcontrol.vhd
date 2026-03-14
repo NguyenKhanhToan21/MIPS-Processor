@@ -1,0 +1,151 @@
+-- Copyright (C) 1991-2013 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files from any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+
+-- PROGRAM		"Quartus II 64-Bit"
+-- VERSION		"Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition"
+-- CREATED		"Mon Dec 08 22:00:02 2025"
+
+LIBRARY ieee;
+USE ieee.std_logic_1164.all; 
+
+LIBRARY work;
+
+ENTITY ALUcontrol IS 
+	PORT
+	(
+		ALUop :  IN  STD_LOGIC_VECTOR(1 DOWNTO 0);
+		I :  IN  STD_LOGIC_VECTOR(5 DOWNTO 0);
+		S0 :  OUT  STD_LOGIC;
+		S1 :  OUT  STD_LOGIC;
+		S2 :  OUT  STD_LOGIC
+	);
+END ALUcontrol;
+
+ARCHITECTURE bdf_type OF ALUcontrol IS 
+
+COMPONENT encoder4to2
+	PORT(I0 : IN STD_LOGIC;
+		 I1 : IN STD_LOGIC;
+		 I2 : IN STD_LOGIC;
+		 I3 : IN STD_LOGIC;
+		 Y0 : OUT STD_LOGIC;
+		 Y1 : OUT STD_LOGIC
+	);
+END COMPONENT;
+
+SIGNAL	NALUop :  STD_LOGIC_VECTOR(1 DOWNTO 0);
+SIGNAL	NI :  STD_LOGIC_VECTOR(5 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_0 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_1 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_2 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_3 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_4 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_5 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_6 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_7 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_8 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_9 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_10 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_11 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_12 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_13 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_14 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_15 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_16 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_17 :  STD_LOGIC;
+
+
+BEGIN 
+
+
+
+NI <= NOT(I);
+
+
+
+SYNTHESIZED_WIRE_12 <= SYNTHESIZED_WIRE_0 AND SYNTHESIZED_WIRE_1;
+
+
+SYNTHESIZED_WIRE_9 <= SYNTHESIZED_WIRE_2 OR SYNTHESIZED_WIRE_3;
+
+
+SYNTHESIZED_WIRE_4 <= ALUop(1) AND NALUop(0);
+
+
+SYNTHESIZED_WIRE_5 <= NI(3) AND I(5) AND NI(4) AND I(2) AND NI(1) AND NI(0);
+
+
+SYNTHESIZED_WIRE_10 <= SYNTHESIZED_WIRE_4 AND SYNTHESIZED_WIRE_5;
+
+
+SYNTHESIZED_WIRE_6 <= ALUop(1) AND NALUop(0);
+
+
+SYNTHESIZED_WIRE_7 <= NI(3) AND I(5) AND NI(4) AND I(2) AND NI(1) AND I(0);
+
+
+SYNTHESIZED_WIRE_11 <= SYNTHESIZED_WIRE_6 AND SYNTHESIZED_WIRE_7;
+
+
+b2v_inst17 : encoder4to2
+PORT MAP(I0 => SYNTHESIZED_WIRE_8,
+		 I1 => SYNTHESIZED_WIRE_9,
+		 I2 => SYNTHESIZED_WIRE_10,
+		 I3 => SYNTHESIZED_WIRE_11,
+		 Y0 => S0,
+		 Y1 => S1);
+
+
+SYNTHESIZED_WIRE_15 <= ALUop(1) AND NALUop(0);
+
+
+SYNTHESIZED_WIRE_14 <= I(3) AND I(5) AND NI(4) AND NI(2) AND I(1) AND NI(0);
+
+
+SYNTHESIZED_WIRE_8 <= SYNTHESIZED_WIRE_12 OR SYNTHESIZED_WIRE_13;
+
+
+S2 <= SYNTHESIZED_WIRE_14 OR SYNTHESIZED_WIRE_15;
+
+
+NALUop(1) <= NOT(ALUop(1));
+
+
+
+NALUop(0) <= NOT(ALUop(0));
+
+
+
+SYNTHESIZED_WIRE_0 <= ALUop(1) AND NALUop(0);
+
+
+SYNTHESIZED_WIRE_13 <= NALUop(1) AND NALUop(0);
+
+
+SYNTHESIZED_WIRE_1 <= NI(3) AND I(5) AND NI(4) AND NI(2) AND NI(1) AND NI(0);
+
+
+SYNTHESIZED_WIRE_2 <= SYNTHESIZED_WIRE_16 AND SYNTHESIZED_WIRE_17;
+
+
+SYNTHESIZED_WIRE_3 <= NALUop(1) AND ALUop(0);
+
+
+SYNTHESIZED_WIRE_16 <= ALUop(1) AND NALUop(0);
+
+
+SYNTHESIZED_WIRE_17 <= NI(3) AND I(5) AND NI(4) AND NI(2) AND I(1) AND NI(0);
+
+
+END bdf_type;
